@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { UtensilsCrossed, Menu, X, ChevronDown } from "lucide-react"
+import { UtensilsCrossed, Menu, X } from "lucide-react"
 
 interface HeaderProps {
   onAdminClick: () => void;
@@ -9,7 +9,6 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onAdminClick, onMobileMenuToggle }) => {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenusOpen, setMobileMenusOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -26,16 +25,10 @@ const Header: React.FC<HeaderProps> = ({ onAdminClick, onMobileMenuToggle }) => 
     };
   }, [open, onMobileMenuToggle]);
 
-  const menuOptions = [
-    { name: 'Bodas', href: '#menu' },
-    { name: 'Empresas', href: '#menu' },
-    { name: 'Cocktail', href: '#menu' },
-    { name: 'Privados', href: '#menu' },
-  ];
-
   const mainLinks = [
     { name: 'Inicio', href: '#inicio' },
     { name: 'Nosotros', href: '#sobre-nosotros' },
+    { name: 'Menús', href: '#menu' },
     { name: 'Eventos', href: '#galeria' },
     { name: 'Presupuesto', href: '#presupuesto' },
     { name: 'Reservas', href: '#reserva' },
@@ -44,7 +37,6 @@ const Header: React.FC<HeaderProps> = ({ onAdminClick, onMobileMenuToggle }) => 
 
   const closeMenu = () => {
     setOpen(false);
-    setMobileMenusOpen(false);
   };
 
   return (
@@ -60,20 +52,7 @@ const Header: React.FC<HeaderProps> = ({ onAdminClick, onMobileMenuToggle }) => 
         <nav className="hidden md:flex items-center gap-8 font-semibold">
           <a href="#inicio" className="text-primary hover:text-accent transition-colors">Inicio</a>
           <a href="#sobre-nosotros" className="text-primary hover:text-accent transition-colors">Nosotros</a>
-          
-          <div className="relative group py-2">
-            <span className="cursor-pointer text-primary hover:text-accent flex items-center gap-1 transition-colors">
-              Nuestros Menús <ChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
-            </span>
-            <div className="absolute left-1/2 -translate-x-1/2 top-full bg-white shadow-2xl rounded-2xl w-56 opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 border border-gray-100 overflow-hidden">
-              {menuOptions.map((opt) => (
-                <a key={opt.name} href={opt.href} className="block px-6 py-4 hover:bg-gray-50 text-primary hover:text-accent transition-colors border-b border-gray-50 last:border-0">
-                  {opt.name}
-                </a>
-              ))}
-            </div>
-          </div>
-
+          <a href="#menu" className="text-primary hover:text-accent transition-colors">Menús</a>
           <a href="#galeria" className="text-primary hover:text-accent transition-colors">Eventos</a>
           <a href="#contacto" className="text-primary hover:text-accent transition-colors">Contacto</a>
 
@@ -135,41 +114,6 @@ const Header: React.FC<HeaderProps> = ({ onAdminClick, onMobileMenuToggle }) => 
               {link.name}
             </a>
           ))}
-
-          <div className="mt-3 rounded-[1.75rem] border border-accent/20 bg-white p-5 shadow-sm">
-            <button
-              className="flex w-full items-center justify-between text-left"
-              onClick={() => setMobileMenusOpen((current) => !current)}
-              aria-expanded={mobileMenusOpen}
-              aria-controls="mobile-menu-links"
-            >
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Menús</p>
-                <p className="serif text-2xl font-bold text-primary">Propuestas destacadas</p>
-              </div>
-              <ChevronDown className={`transition-transform duration-300 ${mobileMenusOpen ? 'rotate-180' : ''}`} size={24} />
-            </button>
-
-            <div
-              id="mobile-menu-links"
-              className={`grid overflow-hidden transition-all duration-300 ${mobileMenusOpen ? 'mt-5 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0'}`}
-            >
-              <div className="min-h-0">
-                <div className="grid gap-3">
-                  {menuOptions.map((opt) => (
-                    <a
-                      key={opt.name}
-                      href={opt.href}
-                      className="rounded-xl bg-[#fcf5ec] px-4 py-3 font-semibold text-primary transition-colors hover:text-accent"
-                      onClick={closeMenu}
-                    >
-                      {opt.name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
         </nav>
 
         <button
