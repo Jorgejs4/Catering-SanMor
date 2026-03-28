@@ -60,7 +60,7 @@ const AboutUs: React.FC = () => {
         .experience-badge {
           position: absolute;
           bottom: -30px;
-          right: -30px;
+          right: 0.75rem;
           background: var(--primary);
           color: white;
           padding: 2rem;
@@ -85,7 +85,7 @@ const AboutUs: React.FC = () => {
         @media (max-width: 968px) {
           .about-grid { grid-template-columns: 1fr; gap: 3rem; }
           .about-image-container { max-width: 500px; margin: 0 auto; padding-inline: 0.4rem; }
-          .experience-badge { right: 0; bottom: -20px; width: 120px; height: 120px; padding: 1rem; }
+          .experience-badge { right: 1rem; bottom: -20px; width: 120px; height: 120px; padding: 1rem; }
           .experience-badge .years { font-size: 2rem; }
         }
         @media (max-width: 640px) {
@@ -93,6 +93,7 @@ const AboutUs: React.FC = () => {
           .about-content { padding-inline: 0.4rem; }
           .about-image-container { padding-inline: 0.4rem; }
           .about-text { font-size: 1rem; line-height: 1.8; }
+          .experience-badge { right: 1rem; }
           .values-grid { grid-template-columns: 1fr; gap: 1.25rem; }
           .value-item {
             border: 1px solid rgba(212, 163, 115, 0.16);
