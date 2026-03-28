@@ -9,12 +9,17 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const FRONTEND_URL = process.env.FRONTEND_URL;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+// Configuración de CORS dinámica
+const allowedOrigins = [
+  FRONTEND_URL,
+  'https://catering-sanmor.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:4173'
+].filter(Boolean).map(url => url.replace(/\/$/, ''));
+
 const ADMIN_SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || ADMIN_PASSWORD;
 const SESSION_COOKIE_NAME = 'sanmor_admin_session';
-
-if (!FRONTEND_URL) {
-  console.warn('FRONTEND_URL is not configured. CORS will only allow requests without Origin, which is useful for local health checks only.');
-}
 
 app.use(
   cors({
@@ -24,11 +29,13 @@ app.use(
         return;
       }
 
-      if (origin === FRONTEND_URL) {
+      const cleanOrigin = origin.replace(/\/$/, '');
+      if (allowedOrigins.includes(cleanOrigin) || !FRONTEND_URL) {
         callback(null, true);
         return;
       }
 
+      console.warn(`CORS blocked: origin ${origin} not in [${allowedOrigins.join(', ')}]`);
       callback(new Error('Origin not allowed by CORS'));
     },
     credentials: true,
