@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5c4033;
+  --color-secondary: #a3b18a;
+  --color-accent: #d4a373;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+:root {
+  --primary: #5c4033;
+  --secondary: #a3b18a;
+  --accent: #d4a373;
+  --background: #fafafa;
+  --shadow: 0 22px 50px rgba(92, 64, 51, 0.12);
+  --serif: "Playfair Display", serif;
+  --page-gutter: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 1rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    @apply font-sans text-gray-800 antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+}
+
+@layer components {
+  .container {
+    width: min(100% - (var(--page-gutter) * 2), 80rem);
+    margin-inline: auto;
+  }
+
+  .serif {
+    font-family: var(--serif);
+  }
+
+  .section-title {
+    @apply mb-6 text-4xl font-bold text-primary md:text-5xl;
+    font-family: var(--serif);
+  }
+
+  .section-subtitle {
+    @apply mx-auto max-w-3xl text-lg text-gray-500;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full font-bold transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-primary px-8 py-4 text-white shadow-xl shadow-primary/20 hover:scale-[1.02];
+  }
+
+  .btn.loading {
+    @apply cursor-progress opacity-70;
+  }
+}

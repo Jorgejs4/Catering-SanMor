@@ -1,0 +1,226 @@
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const nodemailer = require('nodemailer');
+const crypto = require('crypto');
+const db = require('./database');
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+const FRONTEND_URL = process.env.FRONTEND_URL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || ADMIN_PASSWORD;
+const SESSION_COOKIE_NAME = 'sanmor_admin_session';
+
+if (!FRONTEND_URL) {
+  console.warn('FRONTEND_URL is not configured. CORS will only allow requests without Origin, which is useful for local health checks only.');
+}
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin) {
+        callback(null, true);
+        return;
+      }
+
+      if (origin === FRONTEND_URL) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error('Origin not allowed by CORS'));
+    },
+    credentials: true,
+  })
+);
+app.use(bodyParser.json());
+
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.SMTP_USER || 'tu-correo@gmail.com',
+    pass: process.env.SMTP_PASS || 'tu-contraseña-app',
+  }
+});
+
+const parseCookies = (cookieHeader = '') =>
+  cookieHeader.split(';').reduce((cookies, part) => {
+    const [rawKey, ...rawValueParts] = part.trim().split('=');
+    if (!rawKey) return cookies;
+    cookies[rawKey] = decodeURIComponent(rawValueParts.join('='));
+    return cookies;
+  }, {});
+
+const signSessionValue = (value) =>
+  crypto.createHmac('sha256', ADMIN_SESSION_SECRET || 'fallback-session-secret').update(value).digest('hex');
+
+const createSessionToken = () => {
+  const value = Buffer.from('admin').toString('base64url');
+  const signature = signSessionValue(value);
+  return `${value}.${signature}`;
+};
+
+const hasValidAdminSession = (req) => {
+  const cookies = parseCookies(req.headers.cookie);
+  const token = cookies[SESSION_COOKIE_NAME];
+  if (!token) return false;
+
+  const [value, signature] = token.split('.');
+  if (!value || !signature) return false;
+
+  const expectedSignature = signSessionValue(value);
+  if (signature.length !== expectedSignature.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
+};
+
+const requireAdmin = (req, res, next) => {
+  if (!hasValidAdminSession(req)) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  next();
+};
+
+const setAdminSessionCookie = (res) => {
+  const secure = process.env.NODE_ENV === 'production';
+  const sameSite = secure ? 'None' : 'Lax';
+  const cookieParts = [
+    `${SESSION_COOKIE_NAME}=${createSessionToken()}`,
+    'HttpOnly',
+    'Path=/',
+    `SameSite=${sameSite}`,
+    secure ? 'Secure' : '',
+    'Max-Age=604800',
+  ].filter(Boolean);
+
+  res.setHeader('Set-Cookie', cookieParts.join('; '));
+};
+
+const clearAdminSessionCookie = (res) => {
+  const secure = process.env.NODE_ENV === 'production';
+  const sameSite = secure ? 'None' : 'Lax';
+  const cookieParts = [
+    `${SESSION_COOKIE_NAME}=`,
+    'HttpOnly',
+    'Path=/',
+    `SameSite=${sameSite}`,
+    secure ? 'Secure' : '',
+    'Max-Age=0',
+  ].filter(Boolean);
+
+  res.setHeader('Set-Cookie', cookieParts.join('; '));
+};
+
+app.get('/api/health', async (_req, res) => {
+  try {
+    await db.query('SELECT 1');
+    res.json({ ok: true });
+  } catch (error) {
+    console.error('Health check failed:', error.message);
+    res.status(500).json({ ok: false });
+  }
+});
+
+app.post('/api/admin/login', (req, res) => {
+  const { password } = req.body;
+
+  if (!ADMIN_PASSWORD) {
+    return res.status(500).json({ error: 'ADMIN_PASSWORD is not configured.' });
+  }
+
+  if (typeof password !== 'string' || password !== ADMIN_PASSWORD) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+
+  setAdminSessionCookie(res);
+  return res.json({ ok: true });
+});
+
+app.post('/api/admin/logout', (_req, res) => {
+  clearAdminSessionCookie(res);
+  res.json({ ok: true });
+});
+
+app.post('/api/contact', async (req, res) => {
+  const {
+    name,
+    phone,
+    email,
+    message,
+    requestType = 'consulta',
+    eventType = null,
+    eventDate = null,
+    guestCount = null,
+  } = req.body;
+
+  if (!name || !phone) {
+    return res.status(400).json({ error: 'Name and phone are required.' });
+  }
+
+  try {
+    const result = await db.query(
+      `
+        INSERT INTO contacts (name, phone, email, message, request_type, event_type, event_date, guest_count)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        RETURNING id
+      `,
+      [name, phone, email, message, requestType, eventType, eventDate, guestCount || null]
+    );
+
+    try {
+      /*
+      await transporter.sendMail({
+        from: '"Web Catering SanMor" <no-reply@sanmor.com>',
+        to: process.env.NOTIFICATION_EMAIL || process.env.SMTP_USER,
+        subject: `Nuevo Lead: ${name}`,
+        text: `Nombre: ${name}\nTel: ${phone}\nEmail: ${email}\n\nMensaje:\n${message}`
+      });
+      */
+      void transporter;
+    } catch (mailErr) {
+      console.warn('Error sending email:', mailErr.message);
+    }
+
+    return res.json({ id: result.rows[0].id, message: 'Contact saved successfully.' });
+  } catch (error) {
+    console.error('Error inserting contact:', error.message);
+    return res.status(500).json({ error: 'Database error.' });
+  }
+});
+
+app.get('/api/contacts', requireAdmin, async (_req, res) => {
+  try {
+    const result = await db.query('SELECT * FROM contacts ORDER BY created_at DESC');
+    res.json(result.rows);
+  } catch (error) {
+    console.error('Error fetching contacts:', error.message);
+    res.status(500).json({ error: 'Database error.' });
+  }
+});
+
+app.delete('/api/contacts/:id', requireAdmin, async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    await db.query('DELETE FROM contacts WHERE id = $1', [id]);
+    res.json({ message: 'Contact deleted successfully.' });
+  } catch (error) {
+    console.error('Error deleting contact:', error.message);
+    res.status(500).json({ error: 'Database error.' });
+  }
+});
+
+const startServer = async () => {
+  try {
+    await db.init();
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to initialize backend:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
