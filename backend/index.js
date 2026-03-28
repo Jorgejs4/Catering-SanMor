@@ -71,11 +71,13 @@ const parseCookies = (cookieHeader = '') =>
     return cookies;
   }, {});
 
-const signSessionValue = (value) =>
-  crypto.createHmac('sha256', ADMIN_SESSION_SECRET || 'fallback-session-secret').update(value).digest('hex');
+const signSessionValue = (value) => {
+  const secret = ADMIN_SESSION_SECRET || 'fallback-session-secret';
+  return crypto.createHmac('sha256', secret).update(value).digest('hex');
+};
 
 const createSessionToken = () => {
-  const value = Buffer.from('admin').toString('base64url');
+  const value = Buffer.from(`admin-${Date.now()}`).toString('base64url');
   const signature = signSessionValue(value);
   return `${value}.${signature}`;
 };
@@ -83,14 +85,31 @@ const createSessionToken = () => {
 const hasValidAdminSession = (req) => {
   const cookies = parseCookies(req.headers.cookie);
   const token = cookies[SESSION_COOKIE_NAME];
-  if (!token) return false;
+  
+  if (!token) {
+    console.warn('[AUTH] No session token found in cookies');
+    return false;
+  }
 
   const [value, signature] = token.split('.');
-  if (!value || !signature) return false;
+  if (!value || !signature) {
+    console.warn('[AUTH] Invalid token format');
+    return false;
+  }
 
   const expectedSignature = signSessionValue(value);
-  if (signature.length !== expectedSignature.length) return false;
-  return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
+  
+  // Usar una comparación segura pero robusta
+  const isValid = crypto.timingSafeEqual(
+    Buffer.from(signature, 'utf8'),
+    Buffer.from(expectedSignature, 'utf8')
+  );
+
+  if (!isValid) {
+    console.error('[AUTH] Signature mismatch. Possible secret change or tampering.');
+  }
+
+  return isValid;
 };
 
 const requireAdmin = (req, res, next) => {
