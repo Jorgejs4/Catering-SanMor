@@ -24,18 +24,30 @@ const SESSION_COOKIE_NAME = 'sanmor_admin_session';
 app.use(
   cors({
     origin(origin, callback) {
+      // Permitir peticiones sin origen (como Postman o curl)
       if (!origin) {
         callback(null, true);
         return;
       }
 
       const cleanOrigin = origin.replace(/\/$/, '');
-      if (allowedOrigins.includes(cleanOrigin) || !FRONTEND_URL) {
+      
+      // Lista de orígenes permitidos explícitamente
+      const isAllowed = allowedOrigins.some(allowed => allowed.replace(/\/$/, '') === cleanOrigin);
+      
+      // Permitir cualquier subdominio de vercel.app para mayor flexibilidad
+      const isVercel = cleanOrigin.endsWith('.vercel.app');
+
+      if (isAllowed || isVercel || !FRONTEND_URL) {
         callback(null, true);
         return;
       }
 
-      console.warn(`CORS blocked: origin ${origin} not in [${allowedOrigins.join(', ')}]`);
+      // Si llegamos aquí, está bloqueado. Logueamos el motivo exacto.
+      console.error(`[CORS REJECTED] Origin: "${origin}"`);
+      console.error(`[CORS INFO] Allowed Origins: ${JSON.stringify(allowedOrigins)}`);
+      console.error(`[CORS INFO] FRONTEND_URL Env: "${FRONTEND_URL}"`);
+      
       callback(new Error('Origin not allowed by CORS'));
     },
     credentials: true,
