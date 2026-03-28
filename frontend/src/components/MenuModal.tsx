@@ -1,97 +1,87 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star } from "lucide-react";
-
-const dishes = [
-  {
-    name: "Tartar de Atún Rojo Almadraba",
-    desc: "Con aguacate, esferificaciones de soja y crujiente de alga nori.",
-    img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-  },
-  {
-    name: "Lubina Asada con Crema de Hinojo",
-    desc: "Terminada con aceite de eneldo, patata confitada y cítricos frescos.",
-    img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-  },
-  {
-    name: "Vieiras al Grill con Espuma de Cítricos",
-    desc: "Sobre cama de espárragos trigueros y perlas de lima.",
-    img: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-  },
-  {
-    name: "Coulant de Pistacho Siciliano",
-    desc: "Con helado artesano de vainilla Bourbon y frutos rojos silvestres.",
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-  }
-];
+import type { MenuCategory } from "./MenuSection";
 
 interface MenuModalProps {
   isOpen: boolean;
   onClose: () => void;
+  menu: MenuCategory | null;
 }
 
-const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose }) => {
+const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose, menu }) => {
+  if (!menu) return null;
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[2000] flex items-center justify-center px-4 py-4 sm:px-6 sm:py-6">
-          <motion.div 
+        <div className="fixed inset-0 z-[2000] flex items-center justify-center px-3 py-3 sm:px-6 sm:py-6">
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
           />
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white shadow-2xl sm:rounded-[2.5rem]"
+            exit={{ opacity: 0, scale: 0.96, y: 20 }}
+            className="relative w-full max-w-3xl overflow-hidden rounded-[1.6rem] bg-white shadow-2xl sm:rounded-[2.5rem]"
           >
-            <button 
+            <button
               onClick={onClose}
-              className="absolute right-4 top-4 z-20 rounded-full bg-white/90 p-2 text-gray-400 shadow-lg backdrop-blur-sm transition-colors hover:text-primary sm:right-6 sm:top-6"
+              className="absolute right-3 top-3 z-20 rounded-full bg-white/92 p-2 text-gray-400 shadow-lg backdrop-blur-sm transition-colors hover:text-primary sm:right-6 sm:top-6"
             >
-              <X size={32} />
+              <X size={28} />
             </button>
 
-            <div className="max-h-[calc(100vh-2rem)] overflow-y-auto px-5 pb-5 pt-12 sm:max-h-[min(48rem,calc(100vh-4rem))] sm:px-10 sm:pb-10 sm:pt-12 md:px-16 md:pb-12 md:pt-14">
-              <div className="flex items-center gap-2 mb-2">
-                <Star className="text-accent fill-accent" size={16} />
-                <Star className="text-accent fill-accent" size={16} />
-                <Star className="text-accent fill-accent" size={16} />
+            <div className="max-h-[calc(100dvh-1.5rem)] overflow-y-auto px-4 pb-4 pt-10 sm:max-h-[min(50rem,calc(100vh-4rem))] sm:px-10 sm:pb-10 sm:pt-12 md:px-14 md:pb-12 md:pt-14">
+              <div className="mb-6 overflow-hidden rounded-[1.5rem] sm:mb-8 sm:rounded-[2rem]">
+                <img
+                  src={menu.img}
+                  alt={menu.title}
+                  className="h-40 w-full object-cover sm:h-56"
+                />
               </div>
-              <h3 className="mb-2 text-3xl font-bold serif text-primary sm:text-4xl">Carta Signature</h3>
-              <p className="mb-8 italic text-gray-400 sm:mb-10">Una selección de nuestras creaciones más premiadas.</p>
 
-              <div className="space-y-5 sm:space-y-8">
-                {dishes.map((dish, i) => (
-                  <motion.div 
-                    key={i} 
+              <div className="mb-2 flex items-center gap-2">
+                <Star className="fill-accent text-accent" size={16} />
+                <Star className="fill-accent text-accent" size={16} />
+                <Star className="fill-accent text-accent" size={16} />
+              </div>
+              <p className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-accent">{menu.subtitle}</p>
+              <h3 className="mb-2 text-3xl font-bold serif text-primary sm:text-4xl">{menu.title}</h3>
+              <p className="mb-6 italic text-gray-400 sm:mb-8">{menu.desc}</p>
+
+              <div className="space-y-4 sm:space-y-6">
+                {menu.dishes.map((dish, i) => (
+                  <motion.div
+                    key={dish.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="group flex items-start gap-4 rounded-[1.75rem] border border-[#f1e5d7] bg-[#fffaf5] p-4 sm:gap-6"
+                    transition={{ delay: i * 0.08 }}
+                    className="group flex items-start gap-4 rounded-[1.5rem] border border-[#f1e5d7] bg-[#fffaf5] p-4 sm:gap-5 sm:p-5"
                   >
-                    <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl shadow-lg sm:h-24 sm:w-24">
+                    <div className="h-[4.5rem] w-[4.5rem] flex-shrink-0 overflow-hidden rounded-2xl shadow-lg sm:h-24 sm:w-24">
                       <img
                         src={dish.img}
                         alt={dish.name}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                     </div>
                     <div className="min-w-0">
                       <h4 className="mb-1 text-lg font-bold serif text-primary sm:text-xl">{dish.name}</h4>
-                      <p className="text-sm leading-relaxed text-gray-500">{dish.desc}</p>
+                      <p className="text-sm leading-relaxed text-gray-500 sm:text-[0.95rem]">{dish.desc}</p>
                     </div>
                   </motion.div>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col gap-4 border-t border-gray-100 pt-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Experiencia Gastronómica SanMor</p>
-                <button 
+              <div className="mt-8 flex flex-col gap-4 border-t border-gray-100 pt-5 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Propuesta personalizada SanMor</p>
+                <button
                   onClick={onClose}
                   className="w-full rounded-xl bg-primary px-8 py-3 font-bold text-white transition-transform hover:scale-105 sm:w-auto"
                 >

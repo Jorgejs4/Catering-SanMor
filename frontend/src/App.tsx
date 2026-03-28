@@ -518,7 +518,7 @@ const App: React.FC = () => {
         rel="noopener noreferrer"
         onPointerDown={handleWhatsAppPointerDown}
         onClick={handleWhatsAppClick}
-        className={`fixed right-5 bg-[#25D366] text-white p-5 rounded-full shadow-2xl transition-all duration-300 z-[150] flex items-center justify-center touch-none select-none md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-20 md:bottom-8'} ${isDraggingWhatsApp ? 'cursor-grabbing' : 'hover:scale-110'}`}
+        className={`fixed right-5 bg-[#25D366] text-white p-5 rounded-full shadow-2xl transition-all duration-300 z-[150] flex items-center justify-center touch-none select-none md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-5 md:bottom-8'} ${isDraggingWhatsApp ? 'cursor-grabbing' : 'hover:scale-110'}`}
         style={{ transform: `translate3d(${floatingOffset.x}px, ${floatingOffset.y}px, 0)` }}
       >
         <MessageCircle size={32} />
