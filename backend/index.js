@@ -35,8 +35,8 @@ app.use(
       // Lista de orígenes permitidos explícitamente
       const isAllowed = allowedOrigins.some(allowed => allowed.replace(/\/$/, '') === cleanOrigin);
       
-      // Permitir cualquier subdominio de vercel.app para mayor flexibilidad
-      const isVercel = cleanOrigin.endsWith('.vercel.app');
+      // Permitir cualquier dominio de vercel.app para mayor flexibilidad
+      const isVercel = cleanOrigin === 'https://vercel.app' || cleanOrigin.endsWith('.vercel.app');
 
       if (isAllowed || isVercel || !FRONTEND_URL) {
         callback(null, true);
