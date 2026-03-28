@@ -39,6 +39,7 @@ const App: React.FC = () => {
   const [view, setView] = useState<'home' | 'admin'>('home');
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [token, setToken] = useState<string | null>(localStorage.getItem('sanmor_admin_token'));
   const [contacts, setContacts] = useState<ContactRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -71,13 +72,32 @@ const App: React.FC = () => {
     { id: 'contacto', label: 'Contacto', shortLabel: 'Contacto' },
   ];
 
+  useEffect(() => {
+    if (token) {
+      setIsAuthenticated(true);
+    }
+  }, [token]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('sanmor_admin_token');
+    setToken(null);
+    setIsAuthenticated(false);
+    setView('home');
+    setPassword('');
+    if (token) setAuthError('La sesión ha expirado');
+  };
+
   const fetchContacts = async () => {
+    if (!token) return;
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/api/contacts`, { credentials: 'include' });
+      const response = await fetch(`${API_URL}/api/contacts`, {
+        headers: { 
+          'Authorization': `Bearer ${token}` 
+        }
+      });
       if (response.status === 401) {
-        setIsAuthenticated(false);
-        setAuthError('La sesión ha expirado');
+        handleLogout();
         return;
       }
       if (!response.ok) {
@@ -93,12 +113,18 @@ const App: React.FC = () => {
   };
 
   const deleteContact = async (id: number) => {
-    if (!window.confirm('¿Estás seguro de que quieres eliminar este contacto?')) return;
+    if (!token || !window.confirm('¿Estás seguro de que quieres eliminar este contacto?')) return;
     try {
       const response = await fetch(`${API_URL}/api/contacts/${id}`, {
         method: 'DELETE',
-        credentials: 'include',
+        headers: { 
+          'Authorization': `Bearer ${token}` 
+        }
       });
+      if (response.status === 401) {
+        handleLogout();
+        return;
+      }
       if (!response.ok) {
         throw new Error('Failed to delete contact');
       }
@@ -248,40 +274,26 @@ const App: React.FC = () => {
     try {
       const response = await fetch(`${API_URL}/api/admin/login`, {
         method: 'POST',
-        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       });
+
+      const data = await response.json();
 
       if (!response.ok) {
         setAuthError('Contraseña incorrecta');
         return;
       }
 
+      localStorage.setItem('sanmor_admin_token', data.token);
+      setToken(data.token);
       setIsAuthenticated(true);
       setPassword('');
-      fetchContacts();
     } catch (error) {
       console.error('Error logging in:', error);
       setAuthError('No se pudo validar el acceso');
     } finally {
       setLoginLoading(false);
-    }
-  };
-
-  const handleAdminLogout = async () => {
-    try {
-      await fetch(`${API_URL}/api/admin/logout`, {
-        method: 'POST',
-        credentials: 'include',
-      });
-    } catch (error) {
-      console.error('Error logging out:', error);
-    } finally {
-      setIsAuthenticated(false);
-      setView('home');
-      setPassword('');
-      setAuthError('');
     }
   };
 
@@ -364,7 +376,7 @@ const App: React.FC = () => {
                   <button onClick={fetchContacts} className="flex-1 lg:flex-none flex items-center justify-center gap-2 bg-secondary text-white px-8 py-4 rounded-2xl font-bold hover:shadow-lg transition-all">
                     <RefreshCw size={20} className={loading ? 'animate-spin' : ''} /> Actualizar
                   </button>
-                  <button onClick={handleAdminLogout} className="w-full lg:w-auto bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:shadow-lg transition-all">Cerrar Sesión</button>
+                  <button onClick={handleLogout} className="w-full lg:w-auto bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:shadow-lg transition-all">Cerrar Sesión</button>
                 </div>
               </div>
 

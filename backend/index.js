@@ -83,13 +83,15 @@ const createSessionToken = () => {
 };
 
 const hasValidAdminSession = (req) => {
-  const cookies = parseCookies(req.headers.cookie);
-  const token = cookies[SESSION_COOKIE_NAME];
-  
-  if (!token) {
-    console.warn('[AUTH] No session token found in cookies');
+  // Ahora buscamos el token en el header Authorization: Bearer <token>
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    console.warn('[AUTH] No Bearer token found in Authorization header');
     return false;
   }
+
+  const token = authHeader.split(' ')[1];
+  if (!token) return false;
 
   const [value, signature] = token.split('.');
   if (!value || !signature) {
@@ -99,14 +101,13 @@ const hasValidAdminSession = (req) => {
 
   const expectedSignature = signSessionValue(value);
   
-  // Usar una comparación segura pero robusta
   const isValid = crypto.timingSafeEqual(
     Buffer.from(signature, 'utf8'),
     Buffer.from(expectedSignature, 'utf8')
   );
 
   if (!isValid) {
-    console.error('[AUTH] Signature mismatch. Possible secret change or tampering.');
+    console.error('[AUTH] Signature mismatch');
   }
 
   return isValid;
@@ -116,43 +117,7 @@ const requireAdmin = (req, res, next) => {
   if (!hasValidAdminSession(req)) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-
   next();
-};
-
-const setAdminSessionCookie = (res) => {
-  // En producción (Render/Vercel) necesitamos SameSite=None y Secure para que funcione entre dominios
-  const isProd = process.env.NODE_ENV === 'production' || FRONTEND_URL?.includes('vercel.app');
-  const sameSite = isProd ? 'None' : 'Lax';
-  const secure = isProd ? 'Secure' : '';
-  
-  const cookieParts = [
-    `${SESSION_COOKIE_NAME}=${createSessionToken()}`,
-    'HttpOnly',
-    'Path=/',
-    `SameSite=${sameSite}`,
-    secure,
-    'Max-Age=604800', // 1 semana
-  ].filter(Boolean);
-
-  res.setHeader('Set-Cookie', cookieParts.join('; '));
-};
-
-const clearAdminSessionCookie = (res) => {
-  const isProd = process.env.NODE_ENV === 'production' || FRONTEND_URL?.includes('vercel.app');
-  const sameSite = isProd ? 'None' : 'Lax';
-  const secure = isProd ? 'Secure' : '';
-
-  const cookieParts = [
-    `${SESSION_COOKIE_NAME}=`,
-    'HttpOnly',
-    'Path=/',
-    `SameSite=${sameSite}`,
-    secure,
-    'Max-Age=0',
-  ].filter(Boolean);
-
-  res.setHeader('Set-Cookie', cookieParts.join('; '));
 };
 
 app.get('/health', (_req, res) => {
@@ -184,12 +149,13 @@ app.post('/api/admin/login', (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  setAdminSessionCookie(res);
-  return res.json({ ok: true });
+  // Devolvemos el token en el cuerpo de la respuesta en lugar de usar Set-Cookie
+  const token = createSessionToken();
+  return res.json({ ok: true, token });
 });
 
 app.post('/api/admin/logout', (_req, res) => {
-  clearAdminSessionCookie(res);
+  // El logout ahora se gestiona en el frontend borrando el token de localStorage
   res.json({ ok: true });
 });
 
