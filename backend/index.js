@@ -102,29 +102,34 @@ const requireAdmin = (req, res, next) => {
 };
 
 const setAdminSessionCookie = (res) => {
-  const secure = process.env.NODE_ENV === 'production';
-  const sameSite = secure ? 'None' : 'Lax';
+  // En producción (Render/Vercel) necesitamos SameSite=None y Secure para que funcione entre dominios
+  const isProd = process.env.NODE_ENV === 'production' || FRONTEND_URL?.includes('vercel.app');
+  const sameSite = isProd ? 'None' : 'Lax';
+  const secure = isProd ? 'Secure' : '';
+  
   const cookieParts = [
     `${SESSION_COOKIE_NAME}=${createSessionToken()}`,
     'HttpOnly',
     'Path=/',
     `SameSite=${sameSite}`,
-    secure ? 'Secure' : '',
-    'Max-Age=604800',
+    secure,
+    'Max-Age=604800', // 1 semana
   ].filter(Boolean);
 
   res.setHeader('Set-Cookie', cookieParts.join('; '));
 };
 
 const clearAdminSessionCookie = (res) => {
-  const secure = process.env.NODE_ENV === 'production';
-  const sameSite = secure ? 'None' : 'Lax';
+  const isProd = process.env.NODE_ENV === 'production' || FRONTEND_URL?.includes('vercel.app');
+  const sameSite = isProd ? 'None' : 'Lax';
+  const secure = isProd ? 'Secure' : '';
+
   const cookieParts = [
     `${SESSION_COOKIE_NAME}=`,
     'HttpOnly',
     'Path=/',
     `SameSite=${sameSite}`,
-    secure ? 'Secure' : '',
+    secure,
     'Max-Age=0',
   ].filter(Boolean);
 
