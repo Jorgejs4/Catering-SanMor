@@ -112,6 +112,14 @@ const clearAdminSessionCookie = (res) => {
   res.setHeader('Set-Cookie', cookieParts.join('; '));
 };
 
+app.get('/health', (_req, res) => {
+  res.status(200).send('OK');
+});
+
+app.get('/', (_req, res) => {
+  res.status(200).send('Catering SanMor API is running');
+});
+
 app.get('/api/health', async (_req, res) => {
   try {
     await db.query('SELECT 1');
