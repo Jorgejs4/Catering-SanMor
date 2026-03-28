@@ -48,15 +48,21 @@ const FAQ: React.FC = () => {
       </div>
 
       <style>{`
-        .faq-section { background-color: white; }
+        .faq-section { background-color: white; padding: 2rem 0 6rem; }
         .faq-list { max-width: 800px; margin: 3rem auto 0; }
-        .faq-item { border-bottom: 1px solid #eee; margin-bottom: 0.5rem; }
+        .faq-item {
+          border: 1px solid #eee;
+          border-radius: 1.5rem;
+          margin-bottom: 1rem;
+          overflow: hidden;
+          background: #fff;
+        }
         .faq-question {
           width: 100%;
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 1.5rem;
+          padding: 1.75rem 1.75rem;
           background: none;
           border: none;
           text-align: left;
@@ -71,8 +77,13 @@ const FAQ: React.FC = () => {
           transition: max-height 0.3s ease-out;
           background-color: #f9f9f9;
         }
-        .faq-answer.open { max-height: 200px; }
-        .faq-answer-content { padding: 1.5rem; color: #555; line-height: 1.6; }
+        .faq-answer.open { max-height: 260px; }
+        .faq-answer-content { padding: 0 1.75rem 1.75rem; color: #555; line-height: 1.75; }
+        @media (max-width: 640px) {
+          .faq-section { padding: 1rem 0 5rem; }
+          .faq-question { padding: 1.4rem 1.25rem; }
+          .faq-answer-content { padding: 0 1.25rem 1.4rem; }
+        }
       `}</style>
     </section>
   );

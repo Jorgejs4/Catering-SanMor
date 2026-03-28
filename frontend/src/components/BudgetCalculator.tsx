@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Calculator, Users, Calendar } from "lucide-react";
+import { Users, Calendar } from "lucide-react";
 
 const BudgetCalculator: React.FC = () => {
   const [guests, setGuests] = useState(50);
@@ -32,12 +32,8 @@ const BudgetCalculator: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-white rounded-[2.5rem] shadow-2xl p-10 md:p-16 border border-gray-100 relative overflow-hidden"
+          className="bg-white rounded-[2.5rem] shadow-2xl p-8 md:p-16 border border-gray-100 relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 p-8 opacity-5 text-primary">
-            <Calculator size={120} />
-          </div>
-
           <div className="grid md:grid-cols-2 gap-12 relative z-10">
             <div className="space-y-8">
               <div>
@@ -64,15 +60,20 @@ const BudgetCalculator: React.FC = () => {
                   type="range"
                   min="20"
                   max="500"
-                  step="10"
+                  step="25"
                   value={guests}
                   onChange={(e) => setGuests(parseInt(e.target.value))}
-                  className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-accent"
+                  className="w-full h-3 bg-gray-100 rounded-full appearance-none cursor-pointer accent-accent"
                 />
-                <div className="flex justify-between mt-4">
-                  <span className="text-gray-400 font-bold">20</span>
-                  <span className="text-3xl font-black text-primary serif">{guests} <span className="text-sm font-sans text-gray-400 uppercase">comensales</span></span>
-                  <span className="text-gray-400 font-bold">500</span>
+                <div className="mt-5 rounded-[1.5rem] bg-[#faf6f0] px-4 py-4 sm:px-5">
+                  <div className="flex items-center justify-between text-sm font-bold text-gray-400">
+                    <span>20</span>
+                    <span>500</span>
+                  </div>
+                  <div className="mt-3 flex flex-col gap-1 text-center sm:flex-row sm:items-end sm:justify-center sm:gap-2">
+                    <span className="text-3xl font-black text-primary serif sm:text-4xl">{guests}</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.22em] text-gray-400 sm:pb-1">comensales</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -81,7 +82,7 @@ const BudgetCalculator: React.FC = () => {
               <p className="text-gray-500 font-bold uppercase tracking-widest text-sm mb-2">Inversión Estimada</p>
               <div className="text-6xl font-black text-primary serif flex items-start">
                 <span className="text-2xl mt-2 mr-1">€</span>
-                {total.toLocaleString()}
+                <span className="break-all text-center leading-none text-5xl sm:text-6xl">{total.toLocaleString()}</span>
               </div>
               <p className="mt-6 text-sm text-gray-400 text-center italic">
                 * Este es un presupuesto orientativo sujeto a personalización del menú y servicios adicionales.

@@ -16,25 +16,32 @@ const pool = new Pool({
   ssl,
 });
 
-const init = async () => {
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS contacts (
-      id BIGSERIAL PRIMARY KEY,
-      name TEXT NOT NULL,
-      phone TEXT NOT NULL,
-      email TEXT,
-      message TEXT,
-      request_type TEXT DEFAULT 'consulta',
-      event_type TEXT,
-      event_date TEXT,
-      guest_count INTEGER,
-      created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
-    )
-  `);
+const initDb = async () => {
+  const client = await pool.connect();
+
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS contacts (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        email TEXT,
+        message TEXT,
+        request_type TEXT DEFAULT 'consulta',
+        event_type TEXT,
+        event_date TEXT,
+        guest_count INTEGER,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    console.log('Tabla de contactos verificada/creada en PostgreSQL');
+  } finally {
+    client.release();
+  }
 };
 
 module.exports = {
-  init,
+  initDb,
   query: (text, params = []) => pool.query(text, params),
   pool,
 };

@@ -205,23 +205,23 @@ const ContactForm: React.FC = () => {
       </div>
 
       <style>{`
-        .contact-section { background-color: var(--background); }
-        .section-subtitle { margin-bottom: 3rem; color: #666; }
+        .contact-section { background-color: var(--background); padding: 2rem 0 6rem; }
+        .section-subtitle { margin-bottom: 3rem; color: #666; padding-inline: 0.75rem; }
         .contact-card {
           max-width: 700px;
           margin: 0 auto;
           background: white;
-          padding: 2.5rem;
+          padding: 3rem;
           border-radius: 2rem;
           box-shadow: var(--shadow);
           border: 1px solid rgba(212, 163, 115, 0.15);
         }
-        .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .contact-form { display: flex; flex-direction: column; gap: 1.75rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.7rem; }
         label { font-weight: 600; font-size: 0.9rem; color: var(--primary); }
         input, textarea, select {
-          padding: 0.8rem;
+          padding: 1rem 1.05rem;
           border: 1px solid #ddd;
           border-radius: 0.9rem;
           font-family: inherit;
@@ -236,7 +236,11 @@ const ContactForm: React.FC = () => {
         .status-msg { margin-top: 1rem; text-align: center; font-weight: 600; }
         .success { color: #2d6a4f; }
         .error { color: #c1121f; }
-        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) {
+          .contact-section { padding: 1rem 0 5rem; }
+          .contact-card { padding: 1.6rem; border-radius: 1.6rem; }
+          .form-row { grid-template-columns: 1fr; }
+        }
       `}</style>
     </section>
   );

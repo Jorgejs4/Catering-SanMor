@@ -59,14 +59,14 @@ const AboutUs: React.FC = () => {
         .about-image { width: 100%; border-radius: 20px; box-shadow: var(--shadow); }
         .experience-badge {
           position: absolute;
-          bottom: -30px;
-          right: 0.75rem;
+          bottom: 1rem;
+          right: 1rem;
           background: var(--primary);
           color: white;
-          padding: 2rem;
+          padding: 1.25rem;
           border-radius: 50%;
-          width: 150px;
-          height: 150px;
+          width: 124px;
+          height: 124px;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -74,8 +74,8 @@ const AboutUs: React.FC = () => {
           text-align: center;
           box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
-        .experience-badge .years { font-size: 2.5rem; font-weight: bold; font-family: var(--serif); line-height: 1; }
-        .experience-badge .text { font-size: 0.8rem; text-transform: uppercase; margin-top: 5px; }
+        .experience-badge .years { font-size: 2rem; font-weight: bold; font-family: var(--serif); line-height: 1; }
+        .experience-badge .text { font-size: 0.68rem; text-transform: uppercase; margin-top: 0.35rem; line-height: 1.25; }
         .about-text { margin-bottom: 1.5rem; color: #555; font-size: 1.1rem; }
         .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
         .value-item { text-align: center; }
@@ -85,15 +85,17 @@ const AboutUs: React.FC = () => {
         @media (max-width: 968px) {
           .about-grid { grid-template-columns: 1fr; gap: 3rem; }
           .about-image-container { max-width: 500px; margin: 0 auto; padding-inline: 0.4rem; }
-          .experience-badge { right: 1rem; bottom: -20px; width: 120px; height: 120px; padding: 1rem; }
-          .experience-badge .years { font-size: 2rem; }
+          .experience-badge { right: 1rem; bottom: 1rem; width: 112px; height: 112px; padding: 0.9rem; }
+          .experience-badge .years { font-size: 1.8rem; }
         }
         @media (max-width: 640px) {
           .about-section { padding: 6.5rem 0 5.5rem; }
           .about-content { padding-inline: 0.4rem; }
           .about-image-container { padding-inline: 0.4rem; }
           .about-text { font-size: 1rem; line-height: 1.8; }
-          .experience-badge { right: 1rem; }
+          .experience-badge { right: 1rem; bottom: 1rem; width: 104px; height: 104px; padding: 0.8rem; }
+          .experience-badge .years { font-size: 1.6rem; }
+          .experience-badge .text { font-size: 0.62rem; }
           .values-grid { grid-template-columns: 1fr; gap: 1.25rem; }
           .value-item {
             border: 1px solid rgba(212, 163, 115, 0.16);

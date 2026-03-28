@@ -213,7 +213,7 @@ app.delete('/api/contacts/:id', requireAdmin, async (req, res) => {
 
 const startServer = async () => {
   try {
-    await db.init();
+    await db.initDb();
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });

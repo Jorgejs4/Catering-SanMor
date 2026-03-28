@@ -9,9 +9,9 @@ const dishes = [
     img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
   },
   {
-    name: "Solomillo de Ternera Madurada",
-    desc: "Acompañado de reducción de vino tinto Ribera y parmentier de trufa negra.",
-    img: "https://images.unsplash.com/photo-1558039049-d13456070242?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+    name: "Lubina Asada con Crema de Hinojo",
+    desc: "Terminada con aceite de eneldo, patata confitada y cítricos frescos.",
+    img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
   },
   {
     name: "Vieiras al Grill con Espuma de Cítricos",
@@ -34,7 +34,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose }) => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[2000] overflow-y-auto px-4 py-6 sm:p-6">
+        <div className="fixed inset-0 z-[2000] flex items-center justify-center px-4 py-4 sm:px-6 sm:py-6">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -47,7 +47,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose }) => {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative my-8 w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white shadow-2xl sm:my-10 sm:rounded-[2.5rem]"
+            className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white shadow-2xl sm:rounded-[2.5rem]"
           >
             <button 
               onClick={onClose}
@@ -56,7 +56,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose }) => {
               <X size={32} />
             </button>
 
-            <div className="max-h-[calc(100vh-4rem)] overflow-y-auto px-5 pb-6 pt-16 sm:max-h-[calc(100vh-5rem)] sm:px-10 sm:pb-10 sm:pt-14 md:px-16 md:pb-12 md:pt-16">
+            <div className="max-h-[calc(100vh-2rem)] overflow-y-auto px-5 pb-5 pt-12 sm:max-h-[min(48rem,calc(100vh-4rem))] sm:px-10 sm:pb-10 sm:pt-12 md:px-16 md:pb-12 md:pt-14">
               <div className="flex items-center gap-2 mb-2">
                 <Star className="text-accent fill-accent" size={16} />
                 <Star className="text-accent fill-accent" size={16} />
@@ -72,7 +72,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose }) => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="group flex items-start gap-4 rounded-[1.75rem] border border-[#f1e5d7] bg-[#fffaf5] p-4 sm:gap-6 sm:bg-transparent sm:p-0"
+                    className="group flex items-start gap-4 rounded-[1.75rem] border border-[#f1e5d7] bg-[#fffaf5] p-4 sm:gap-6"
                   >
                     <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl shadow-lg sm:h-24 sm:w-24">
                       <img
@@ -89,7 +89,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ isOpen, onClose }) => {
                 ))}
               </div>
 
-              <div className="mt-10 flex flex-col gap-4 border-t border-gray-100 pt-6 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
+              <div className="mt-8 flex flex-col gap-4 border-t border-gray-100 pt-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Experiencia Gastronómica SanMor</p>
                 <button 
                   onClick={onClose}
