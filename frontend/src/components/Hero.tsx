@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import HeroImage from '../assets/hero-salmorejo.jpg';
+import HeroImage from '../assets/bao-grupo.jpg';
 
 const Hero: React.FC = () => {
   return (
@@ -9,9 +9,9 @@ const Hero: React.FC = () => {
       <img
         src={HeroImage}
         className="absolute inset-0 w-full h-full object-cover"
-        alt="Catering SanMor - Gastronomía con alma"
+        alt="Catering SanMor - Bao de carne melosa"
       />
-      <div className="absolute inset-0 bg-black/30" />
+      <div className="absolute inset-0 bg-black/25" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-[#fafafa]/25 to-[#fafafa]" />
 
       <div className="relative z-10 flex items-center justify-center min-h-screen text-center text-white px-6">

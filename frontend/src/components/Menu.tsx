@@ -2,43 +2,43 @@ import React from 'react';
 
 import Salmorejo from '../assets/hero-salmorejo.jpg';
 import Tartar from '../assets/tartar-cuchara.jpg';
-import Secreto from '../assets/entrante-iberico.jpg';
-import TorrijaGold from '../assets/postre-torrija-gold.jpg';
-import SalmonLomo from '../assets/principal-salmon-lomo.jpg';
-import FideuaSarten from '../assets/fideua-sarten.jpg';
-import BaoCarne from '../assets/bao-carne.jpg';
-import TorrijaHelado from '../assets/postre-torrija-helado.jpg';
-import Croquetas from '../assets/croquetas-gourmet.jpg';
+import Secreto from '../assets/iberico-plancha.jpg';
+import TorrijaGold from '../assets/torrija-primer-plano.jpg';
+import SalmonLomo from '../assets/salmon-detalle.jpg';
+import FideuaSarten from '../assets/fideua-detalle.jpg';
+import BaoCarne from '../assets/bao-detalle.jpg';
+import TorrijaHelado from '../assets/torrija-helado-vistas.jpg';
+import Croquetas from '../assets/croquetas-detalle.jpg';
 
 const menuCategories = [
   {
     id: "menu-tradicion",
     title: "Menú Tradición",
-    description: "Sabores de siempre presentados con un toque contemporáneo.",
+    description: "La esencia de nuestra cocina servida en tres tiempos.",
     dishes: [
-      { name: "Entrante: Crema de Salmorejo con virutas de jamón", image: Salmorejo },
-      { name: "Principal: Fideuá artesana de setas y alcachofas", image: FideuaSarten },
-      { name: "Postre: Torrija caramelizada sobre tierra de galleta", image: TorrijaGold }
+      { name: "Salmorejo cordobés con nieve de huevo y jamón ibérico", image: Salmorejo },
+      { name: "Fideuá artesana de setas con alcachofas de temporada", image: FideuaSarten },
+      { name: "Torrija caramelizada sobre tierra de galleta y frutos rojos", image: TorrijaGold }
     ]
   },
   {
     id: "menu-vanguardia",
     title: "Menú Vanguardia",
-    description: "Una experiencia gastronómica innovadora para los paladares más exigentes.",
+    description: "Técnica y pasión para una celebración exclusiva.",
     dishes: [
-      { name: "Entrante: Secreto ibérico marinado a la brasa", image: Secreto },
-      { name: "Principal: Lomo de salmón noruego con verduras baby", image: SalmonLomo },
-      { name: "Postre: Brioche infusionado con helado de vainilla", image: TorrijaHelado }
+      { name: "Secreto de cerdo ibérico glaseado en su propio jugo", image: Secreto },
+      { name: "Lomo de salmón noruego marinado con brotes frescos", image: SalmonLomo },
+      { name: "Postre: Brioche infusionado con crema artesana de vainilla", image: TorrijaHelado }
     ]
   },
   {
     id: "menu-cocktail",
     title: "Selección Cocktail",
-    description: "Bocados delicados diseñados para eventos dinámicos y elegantes.",
+    description: "Bocados de autor para eventos dinámicos y elegantes.",
     dishes: [
-      { name: "Tartar de salmón en cucharita de degustación", image: Tartar },
-      { name: "Bao de carne melosa con reducción de su jugo", image: BaoCarne },
-      { name: "Nuestras croquetas cremosas de autor", image: Croquetas }
+      { name: "Tartar de salmón fresco en cucharita de degustación", image: Tartar },
+      { name: "Bao al vapor relleno de carne melosa suavemente especiada", image: BaoCarne },
+      { name: "Nuestras croquetas artesanas con velo de alioli suave", image: Croquetas }
     ]
   }
 ];
