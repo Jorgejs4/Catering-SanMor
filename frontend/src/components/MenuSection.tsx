@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import MenuModal from './MenuModal';
 
-import Bao from '../assets/bao-buns-presentacion.jpg';
+import Bao from '../assets/croquetas.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
 import Filo from '../assets/filo-presentacion-evento.jpg';
 import Ensaladilla from '../assets/ensaladilla-cuchara-presentacion.jpg';

@@ -9,7 +9,7 @@ import Salmon from '../assets/salmon-verduras.jpg';
 import Fideua from '../assets/fideua-setas.jpg';
 import Ensaladilla from '../assets/ensaladilla-cuchara.jpg';
 import Tostas from '../assets/tostas-ventresca.jpg';
-import Bao from '../assets/bao-vapor.jpg';
+import Bao from '../assets/tartar.jpg';
 
 const images = [
   Fideua,

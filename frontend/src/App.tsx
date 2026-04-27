@@ -461,7 +461,7 @@ const App: React.FC = () => {
         rel="noopener noreferrer"
         className={`fixed right-5 transition-all duration-300 z-[150] flex items-center justify-center hover:scale-110 md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-5 md:bottom-8'}`}
       >
-        <img src={WhatsAppIcon} alt="WhatsApp" className="w-16 h-16 drop-shadow-2xl" />
+        <img src={WhatsAppIcon} alt="WhatsApp" className="w-16 h-16 rounded-[1.25rem] shadow-2xl drop-shadow-xl" />
       </a>
 
       <footer className="bg-gray-900 text-white py-24">
