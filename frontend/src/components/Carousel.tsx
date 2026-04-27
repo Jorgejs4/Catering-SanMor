@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+import Fideua from '../assets/fideua-setas.jpg';
+import Salmon from '../assets/salmon-verduras.jpg';
+import Tostas from '../assets/tostas-ventresca.jpg';
+
 const images = [
-  "https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
-  "https://images.unsplash.com/photo-1530101121243-c99ff3cd50bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
-  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1469&q=80"
+  Fideua,
+  Salmon,
+  Tostas
 ];
 
 const Carousel: React.FC = () => {

@@ -8,27 +8,22 @@ const AboutUs: React.FC = () => {
         <div className="about-grid">
           <div className="about-image-container">
             <img 
-              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+              src="/src/assets/tostas-ventresca.jpg" 
               alt="Nuestro Equipo Cocinando" 
               className="about-image"
             />
-            <div className="experience-badge">
-              <span className="years">15</span>
-              <span className="text">Años de Excelencia</span>
-            </div>
           </div>
           
           <div className="about-content">
-            <h2 className="section-title">Nuestra Historia</h2>
+            <h2 className="section-title">Nuestra Pasión</h2>
             <p className="about-text">
-              <strong>Catering SanMor</strong> nació de la pasión por la gastronomía y el compromiso con la excelencia. 
-              Lo que comenzó como un pequeño obrador artesano se ha convertido en un referente del sector, 
-              gracias a nuestra filosofía de tratar cada evento como si fuera único.
+              <strong>Catering SanMor</strong> nace de un profundo amor por la gastronomía y el deseo de crear momentos inolvidables. 
+              Nuestra propuesta surge con la frescura de quien cuida cada detalle con mimo artesano, 
+              enfocándonos en que cada evento sea verdaderamente único.
             </p>
             <p className="about-text">
-              Nuestro equipo, liderado por chefs de renombre, combina las técnicas más vanguardistas 
-              con el respeto por el producto local y de temporada. No solo servimos comida; 
-              creamos atmósferas y recuerdos inolvidables.
+              Combinamos técnicas contemporáneas con el respeto absoluto por el producto local y de temporada. 
+              No solo servimos comida; ponemos todo nuestro corazón en crear atmósferas y recuerdos que perduren en el tiempo.
             </p>
             
             <div className="values-grid">
@@ -57,25 +52,6 @@ const AboutUs: React.FC = () => {
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
         .about-image-container { position: relative; }
         .about-image { width: 100%; border-radius: 20px; box-shadow: var(--shadow); }
-        .experience-badge {
-          position: absolute;
-          bottom: 1rem;
-          right: 1rem;
-          background: var(--primary);
-          color: white;
-          padding: 1.25rem;
-          border-radius: 50%;
-          width: 124px;
-          height: 124px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .experience-badge .years { font-size: 2rem; font-weight: bold; font-family: var(--serif); line-height: 1; }
-        .experience-badge .text { font-size: 0.68rem; text-transform: uppercase; margin-top: 0.35rem; line-height: 1.25; }
         .about-text { margin-bottom: 1.5rem; color: #555; font-size: 1.1rem; }
         .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
         .value-item { text-align: center; }
@@ -85,17 +61,12 @@ const AboutUs: React.FC = () => {
         @media (max-width: 968px) {
           .about-grid { grid-template-columns: 1fr; gap: 3rem; }
           .about-image-container { max-width: 500px; margin: 0 auto; padding-inline: 0.4rem; }
-          .experience-badge { right: 1rem; bottom: 1rem; width: 112px; height: 112px; padding: 0.9rem; }
-          .experience-badge .years { font-size: 1.8rem; }
         }
         @media (max-width: 640px) {
           .about-section { padding: 6.5rem 0 5.5rem; }
           .about-content { padding-inline: 0.4rem; }
           .about-image-container { padding-inline: 0.4rem; }
           .about-text { font-size: 1rem; line-height: 1.8; }
-          .experience-badge { right: 1rem; bottom: 1rem; width: 104px; height: 104px; padding: 0.8rem; }
-          .experience-badge .years { font-size: 1.6rem; }
-          .experience-badge .text { font-size: 0.62rem; }
           .values-grid { grid-template-columns: 1fr; gap: 1.25rem; }
           .value-item {
             border: 1px solid rgba(212, 163, 115, 0.16);

@@ -1,15 +1,17 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+import Fideua from '../assets/fideua-setas.jpg';
+
 const Hero: React.FC = () => {
   return (
     <section id="inicio" className="relative min-h-screen overflow-hidden pb-20">
       <img
-        src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+        src={Fideua}
         className="absolute inset-0 w-full h-full object-cover"
-        alt="Evento catering elegante SanMor"
+        alt="Catering SanMor - Alta cocina artesana"
       />
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 bg-black/40" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-[#fafafa]/25 to-[#fafafa]" />
 
       <div className="relative z-10 flex items-center justify-center min-h-screen text-center text-white px-6">
@@ -23,7 +25,7 @@ const Hero: React.FC = () => {
             Catering <span className="text-accent">SanMor</span>
           </h1>
           <p className="text-xl md:text-2xl mb-10 opacity-90 max-w-2xl mx-auto">
-            Experiencias gastronómicas únicas
+            Gastronomía artesana con un toque contemporáneo
           </p>
           <div className="flex flex-col md:flex-row gap-4 justify-center">
             <a

@@ -1,31 +1,42 @@
 import React from 'react';
 
+import SecretoIberico from '../assets/secreto-iberico.jpg';
+import Torrija from '../assets/torrija-caramelizada.jpg';
+import CrujientesFilo from '../assets/crujientes-filo.jpg';
+import Croquetas from '../assets/croquetas-gourmet.jpg';
+import Salmon from '../assets/salmon-verduras.jpg';
+import Fideua from '../assets/fideua-setas.jpg';
+import Ensaladilla from '../assets/cucharitas-ensaladilla.jpg';
+import TostasVentresca from '../assets/tostas-ventresca.jpg';
+
 const menuCategories = [
   {
     id: "menu-bodas",
-    title: "Menú Bodas",
-    description: "Una propuesta gastronómica inolvidable para el día más especial.",
+    title: "Menú Celebraciones",
+    description: "Platos principales diseñados para momentos memorables.",
     dishes: [
-      { name: "Cigala a la plancha con flor de sal", image: "https://images.unsplash.com/photo-1559742811-822873691df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-      { name: "Sorbete de limón al cava con menta", image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+      { name: "Fideuá de setas del bosque y alcachofas", image: Fideua },
+      { name: "Lomo de salmón con verduras de la huerta", image: Salmon }
     ]
   },
   {
     id: "menu-empresas",
-    title: "Eventos de Empresa",
-    description: "Profesionalidad y sabor para tus reuniones corporativas.",
+    title: "Eventos & Empresa",
+    description: "Propuestas elegantes y equilibradas para cualquier ocasión corporativa.",
     dishes: [
-      { name: "Selección de canapés premium", image: "https://images.unsplash.com/photo-1541529086526-db283c563270?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-      { name: "Coffee break artesano", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+      { name: "Secreto ibérico con patatas panaderas al romero", image: SecretoIberico },
+      { name: "Tostas de pimientos asados con ventresca de calidad", image: TostasVentresca }
     ]
   },
   {
     id: "menu-coctel",
     title: "Cóctel & Finger Food",
-    description: "Gastronomía en miniatura diseñada para sorprender.",
+    description: "Nuestras especialidades en formato miniatura, llenas de sabor.",
     dishes: [
-      { name: "Mini hamburguesas gourmet", image: "https://images.unsplash.com/photo-1550317138-10000687ad32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-      { name: "Croquetas de jamón ibérico de bellota", image: "https://images.unsplash.com/photo-1635352723068-ffb400494443?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+      { name: "Cucharitas de ensaladilla con crujiente de bacon", image: Ensaladilla },
+      { name: "Croquetas gourmet artesanas", image: Croquetas },
+      { name: "Crujientes de pasta filo rellenos", image: CrujientesFilo },
+      { name: "Mini torrija caramelizada con helado", image: Torrija }
     ]
   }
 ];
