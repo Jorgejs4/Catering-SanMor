@@ -2,6 +2,17 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import MenuModal from './MenuModal';
 
+import Bao from '../assets/bao-buns.jpg';
+import Croquetas from '../assets/croquetas-gourmet.jpg';
+import Filo from '../assets/crujientes-filo.jpg';
+import Ensaladilla from '../assets/cucharitas-ensaladilla.jpg';
+import Fideua from '../assets/fideua-setas.jpg';
+import Salmon from '../assets/principal-salmon-lomo.jpg';
+import Secreto from '../assets/secreto-iberico.jpg';
+import Torrija from '../assets/torrija-caramelizada.jpg';
+import Tartar from '../assets/tartar-cuchara.jpg';
+import Tostas from '../assets/tostas-ventresca.jpg';
+
 export interface MenuDish {
   name: string;
   desc: string;
@@ -18,114 +29,114 @@ export interface MenuCategory {
 
 const menus: MenuCategory[] = [
   {
-    title: "Bodas",
-    subtitle: "Romance a mesa puesta",
-    img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    desc: "Experiencias gastronómicas exclusivas para el día más especial de vuestras vidas.",
+    title: "Gourmet Tradicional",
+    subtitle: "Sabor de siempre",
+    img: Secreto,
+    desc: "Una selección que rinde homenaje a la cocina tradicional con materias primas de primera calidad.",
     dishes: [
       {
-        name: "Ostra templada con granizado de manzana verde",
-        desc: "Apertura fresca y elegante para un cóctel de bienvenida de boda.",
-        img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Croquetas Gourmet de Jamón Ibérico",
+        desc: "Crujientes por fuera y extremadamente cremosas por dentro, elaboradas con leche de caserío.",
+        img: Croquetas
       },
       {
-        name: "Meloso de ternera con crema trufada",
-        desc: "Un principal refinado con cocción lenta y fondo intenso.",
-        img: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Cucharitas de Ensaladilla Rusa SanMor",
+        desc: "Nuestra versión clásica con ventresca de atún y un toque secreto de la casa.",
+        img: Ensaladilla
       },
       {
-        name: "Milhojas de patata y mantequilla noisette",
-        desc: "Guarnición delicada con acabado crujiente y aroma tostado.",
-        img: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Secreto Ibérico a la Plancha",
+        desc: "Corte selecto de cerdo ibérico cocinado a la perfección, servido con guarnición de temporada.",
+        img: Secreto
       },
       {
-        name: "Tarta nupcial de vainilla, frutos rojos y pistacho",
-        desc: "Cierre dulce con textura ligera y presentación ceremonial.",
-        img: "https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Torrija Caramelizada con Helado",
+        desc: "Pan de brioche empapado en leche infusionada, caramelizado al momento con helado artesano.",
+        img: Torrija
       }
     ]
   },
   {
-    title: "Eventos Empresa",
-    subtitle: "Precisión y ritmo",
-    img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    desc: "Catering corporativo elegante diseñado para reflejar la profesionalidad de tu marca.",
+    title: "Fusión Contemporánea",
+    subtitle: "Vanguardia y sorpresa",
+    img: Bao,
+    desc: "Propuesta moderna que combina técnicas internacionales con el mejor producto local.",
     dishes: [
       {
-        name: "Mini brioche de roast beef y mostaza antigua",
-        desc: "Pase ágil para networking, firme en sabor y cómodo de servir.",
-        img: "https://images.unsplash.com/photo-1550317138-10000687ad32?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Bao Buns de Carne al Vapor",
+        desc: "Panecillos asiáticos ultra esponjosos rellenos de carne melosa y vegetales frescos.",
+        img: Bao
       },
       {
-        name: "Bowl templado de salmón, arroz negro y aguacate",
-        desc: "Formato limpio y contemporáneo para pausas de negocio o lunch ejecutivo.",
-        img: "https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Crujientes de Pasta Filo",
+        desc: "Saquitos crujientes rellenos de una combinación equilibrada de sabores dulces y salados.",
+        img: Filo
       },
       {
-        name: "Coffee break de especialidad con bollería artesana",
-        desc: "Selección pensada para reuniones, jornadas y presentaciones de marca.",
-        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Fideuá de Setas Silvestres",
+        desc: "Fideo fino tostado con un intenso fondo de setas de temporada y alioli de ajo negro.",
+        img: Fideua
       },
       {
-        name: "Tarta fina de chocolate 70% en porción individual",
-        desc: "Postre sobrio y elegante, fácil de servir en eventos corporativos.",
-        img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Torrija Caramelizada con Helado",
+        desc: "El broche de oro perfecto: nuestra famosa torrija artesana.",
+        img: Torrija
       }
     ]
   },
   {
-    title: "Cocktail",
-    subtitle: "Pequeños bocados, gran impacto",
-    img: "https://images.unsplash.com/photo-1541529086526-db283c563270?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    desc: "Aperitivos gourmet y finger food elaborados con técnicas de vanguardia.",
+    title: "Delicias del Mar",
+    subtitle: "Frescura marina",
+    img: Salmon,
+    desc: "Un recorrido por los mejores sabores del mar con presentaciones elegantes y limpias.",
     dishes: [
       {
-        name: "Taco crujiente de langostino y mayonesa cítrica",
-        desc: "Bocado vibrante pensado para servicio dinámico y elegante.",
-        img: "https://images.unsplash.com/photo-1565299585323-38174c4a6471?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Tartar de Atún en Cuchara",
+        desc: "Atún rojo de primera calidad marinado con cítricos y soja sobre base crujiente.",
+        img: Tartar
       },
       {
-        name: "Croqueta líquida de jamón ibérico",
-        desc: "Textura cremosa y sabor intenso, ideal para cócteles de pie.",
-        img: "https://images.unsplash.com/photo-1635352723068-ffb400494443?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Tosta de Ventresca Selecta",
+        desc: "Finas lascas de ventresca sobre pan de cristal y base de tomate natural.",
+        img: Tostas
       },
       {
-        name: "Bao de pato laqueado y pepino encurtido",
-        desc: "Fusión cuidada con contraste fresco y acabado brillante.",
-        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Lomo de Salmón con Verduras Glaseadas",
+        desc: "Salmón fresco en su punto exacto sobre cama de verduras de la huerta glaseadas.",
+        img: Salmon
       },
       {
-        name: "Copa de cheesecake de lima y crumble especiado",
-        desc: "Postre ligero de formato cómodo para circular entre invitados.",
-        img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Torrija Caramelizada con Helado",
+        desc: "Contraste dulce para finalizar una experiencia gastronómica equilibrada.",
+        img: Torrija
       }
     ]
   },
   {
-    title: "Celebraciones privadas",
-    subtitle: "Calidez y detalle",
-    img: "https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    desc: "Menús personalizados que se adaptan a la intimidad y estilo de cada ocasión.",
+    title: "Cóctel Signature",
+    subtitle: "Bocados de autor",
+    img: Croquetas,
+    desc: "Formatos pequeños diseñados para eventos dinámicos donde el sabor es el protagonista.",
     dishes: [
       {
-        name: "Crema suave de calabaza asada con avellana",
-        desc: "Entrada reconfortante con acabado delicado para reuniones íntimas.",
-        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Surtido de Entrantes SanMor",
+        desc: "Selección de nuestras mejores piezas: croquetas, crujientes y cucharitas.",
+        img: Croquetas
       },
       {
-        name: "Arroz meloso de setas y parmesano curado",
-        desc: "Plato central cremoso y aromático para sobremesas largas.",
-        img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Mini Bao de Autor",
+        desc: "Versión reducida de nuestro bao estrella, perfecto para comer en un bocado.",
+        img: Bao
       },
       {
-        name: "Lomo de lubina con verduras glaseadas",
-        desc: "Opción equilibrada y luminosa para celebraciones familiares.",
-        img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Degustación de Fideuá",
+        desc: "Pequeñas raciones individuales de nuestra fideuá de setas estrella.",
+        img: Fideua
       },
       {
-        name: "Torrija caramelizada con helado de canela",
-        desc: "Final clásico reinterpretado con una presentación cálida y elegante.",
-        img: "https://images.unsplash.com/photo-1488477304112-4944851de03d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        name: "Petit Fours de Torrija",
+        desc: "Bocaditos dulces de torrija caramelizada para el final del evento.",
+        img: Torrija
       }
     ]
   }

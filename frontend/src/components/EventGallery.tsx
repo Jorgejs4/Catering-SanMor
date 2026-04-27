@@ -2,14 +2,14 @@ import React from "react";
 import { motion } from "framer-motion";
 
 import Secreto from '../assets/secreto-iberico.jpg';
-import Torrija from '../assets/torrija-caramelizada.jpg';
-import Crujientes from '../assets/crujientes-filo.jpg';
+import Torrija from '../assets/torrija-helado-vistas.jpg';
+import Filo from '../assets/filo-presentacion.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
 import Salmon from '../assets/salmon-verduras.jpg';
 import Fideua from '../assets/fideua-setas.jpg';
 import Ensaladilla from '../assets/cucharitas-ensaladilla.jpg';
 import Tostas from '../assets/tostas-ventresca.jpg';
-import Bao from '../assets/bao-buns.jpg';
+import Bao from '../assets/bao-vapor.jpg';
 
 const images = [
   Fideua,
@@ -20,7 +20,7 @@ const images = [
   Torrija,
   Ensaladilla,
   Croquetas,
-  Crujientes
+  Filo
 ];
 
 const EventGallery: React.FC = () => {

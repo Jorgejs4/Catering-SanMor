@@ -30,11 +30,6 @@ interface SectionLink {
   shortLabel: string;
 }
 
-interface FloatingOffset {
-  x: number;
-  y: number;
-}
-
 const App: React.FC = () => {
   const [view, setView] = useState<'home' | 'admin'>('home');
   const [password, setPassword] = useState('');
@@ -45,20 +40,9 @@ const App: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [authError, setAuthError] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
-  const [floatingOffset, setFloatingOffset] = useState<FloatingOffset>({ x: 0, y: 0 });
-  const [isDraggingWhatsApp, setIsDraggingWhatsApp] = useState(false);
   const [, setActiveSection] = useState('inicio');
   const lastHistorySectionRef = useRef('inicio');
   const isHistoryNavigationRef = useRef(false);
-  const dragStateRef = useRef({
-    active: false,
-    pointerId: -1,
-    startX: 0,
-    startY: 0,
-    originX: 0,
-    originY: 0,
-    moved: false,
-  });
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
   const sectionLinks: SectionLink[] = [
@@ -163,41 +147,6 @@ const App: React.FC = () => {
   }, [isAuthenticated]);
 
   useEffect(() => {
-    const handlePointerMove = (event: PointerEvent) => {
-      const dragState = dragStateRef.current;
-      if (!dragState.active || dragState.pointerId !== event.pointerId) return;
-
-      const nextX = dragState.originX + (event.clientX - dragState.startX);
-      const nextY = dragState.originY + (event.clientY - dragState.startY);
-      dragState.moved = true;
-      setIsDraggingWhatsApp(true);
-      setFloatingOffset({
-        x: Math.max(-120, Math.min(120, nextX)),
-        y: Math.max(-260, Math.min(220, nextY)),
-      });
-    };
-
-    const stopDragging = (event: PointerEvent) => {
-      const dragState = dragStateRef.current;
-      if (dragState.pointerId !== event.pointerId) return;
-
-      dragState.active = false;
-      dragState.pointerId = -1;
-      window.setTimeout(() => setIsDraggingWhatsApp(false), 80);
-    };
-
-    window.addEventListener('pointermove', handlePointerMove);
-    window.addEventListener('pointerup', stopDragging);
-    window.addEventListener('pointercancel', stopDragging);
-
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', stopDragging);
-      window.removeEventListener('pointercancel', stopDragging);
-    };
-  }, []);
-
-  useEffect(() => {
     if (view !== 'home') return;
 
     const initialHash = window.location.hash.replace('#', '');
@@ -294,25 +243,6 @@ const App: React.FC = () => {
       setAuthError('No se pudo validar el acceso');
     } finally {
       setLoginLoading(false);
-    }
-  };
-
-  const handleWhatsAppPointerDown = (event: React.PointerEvent<HTMLAnchorElement>) => {
-    dragStateRef.current = {
-      active: true,
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      originX: floatingOffset.x,
-      originY: floatingOffset.y,
-      moved: false,
-    };
-  };
-
-  const handleWhatsAppClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (dragStateRef.current.moved) {
-      event.preventDefault();
-      dragStateRef.current.moved = false;
     }
   };
 
@@ -528,10 +458,7 @@ const App: React.FC = () => {
         href="https://wa.me/34744451377" 
         target="_blank" 
         rel="noopener noreferrer"
-        onPointerDown={handleWhatsAppPointerDown}
-        onClick={handleWhatsAppClick}
-        className={`fixed right-5 bg-[#25D366] text-white p-5 rounded-full shadow-2xl transition-all duration-300 z-[150] flex items-center justify-center touch-none select-none md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-5 md:bottom-8'} ${isDraggingWhatsApp ? 'cursor-grabbing' : 'hover:scale-110'}`}
-        style={{ transform: `translate3d(${floatingOffset.x}px, ${floatingOffset.y}px, 0)` }}
+        className={`fixed right-5 bg-[#25D366] text-white p-5 rounded-full shadow-2xl transition-all duration-300 z-[150] flex items-center justify-center hover:scale-110 md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-5 md:bottom-8'}`}
       >
         <MessageCircle size={32} />
       </a>
