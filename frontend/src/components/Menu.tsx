@@ -1,42 +1,44 @@
 import React from 'react';
 
-import SecretoIberico from '../assets/secreto-iberico.jpg';
-import Torrija from '../assets/torrija-caramelizada.jpg';
-import CrujientesFilo from '../assets/crujientes-filo.jpg';
+import Salmorejo from '../assets/hero-salmorejo.jpg';
+import Tartar from '../assets/tartar-cuchara.jpg';
+import Secreto from '../assets/entrante-iberico.jpg';
+import TorrijaGold from '../assets/postre-torrija-gold.jpg';
+import SalmonLomo from '../assets/principal-salmon-lomo.jpg';
+import FideuaSarten from '../assets/fideua-sarten.jpg';
+import BaoCarne from '../assets/bao-carne.jpg';
+import TorrijaHelado from '../assets/postre-torrija-helado.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
-import Salmon from '../assets/salmon-verduras.jpg';
-import Fideua from '../assets/fideua-setas.jpg';
-import Ensaladilla from '../assets/cucharitas-ensaladilla.jpg';
-import TostasVentresca from '../assets/tostas-ventresca.jpg';
 
 const menuCategories = [
   {
-    id: "menu-bodas",
-    title: "Menú Celebraciones",
-    description: "Platos principales diseñados para momentos memorables.",
+    id: "menu-tradicion",
+    title: "Menú Tradición",
+    description: "Sabores de siempre presentados con un toque contemporáneo.",
     dishes: [
-      { name: "Fideuá de setas del bosque y alcachofas", image: Fideua },
-      { name: "Lomo de salmón con verduras de la huerta", image: Salmon }
+      { name: "Entrante: Crema de Salmorejo con virutas de jamón", image: Salmorejo },
+      { name: "Principal: Fideuá artesana de setas y alcachofas", image: FideuaSarten },
+      { name: "Postre: Torrija caramelizada sobre tierra de galleta", image: TorrijaGold }
     ]
   },
   {
-    id: "menu-empresas",
-    title: "Eventos & Empresa",
-    description: "Propuestas elegantes y equilibradas para cualquier ocasión corporativa.",
+    id: "menu-vanguardia",
+    title: "Menú Vanguardia",
+    description: "Una experiencia gastronómica innovadora para los paladares más exigentes.",
     dishes: [
-      { name: "Secreto ibérico con patatas panaderas al romero", image: SecretoIberico },
-      { name: "Tostas de pimientos asados con ventresca de calidad", image: TostasVentresca }
+      { name: "Entrante: Secreto ibérico marinado a la brasa", image: Secreto },
+      { name: "Principal: Lomo de salmón noruego con verduras baby", image: SalmonLomo },
+      { name: "Postre: Brioche infusionado con helado de vainilla", image: TorrijaHelado }
     ]
   },
   {
-    id: "menu-coctel",
-    title: "Cóctel & Finger Food",
-    description: "Nuestras especialidades en formato miniatura, llenas de sabor.",
+    id: "menu-cocktail",
+    title: "Selección Cocktail",
+    description: "Bocados delicados diseñados para eventos dinámicos y elegantes.",
     dishes: [
-      { name: "Cucharitas de ensaladilla con crujiente de bacon", image: Ensaladilla },
-      { name: "Croquetas gourmet artesanas", image: Croquetas },
-      { name: "Crujientes de pasta filo rellenos", image: CrujientesFilo },
-      { name: "Mini torrija caramelizada con helado", image: Torrija }
+      { name: "Tartar de salmón en cucharita de degustación", image: Tartar },
+      { name: "Bao de carne melosa con reducción de su jugo", image: BaoCarne },
+      { name: "Nuestras croquetas cremosas de autor", image: Croquetas }
     ]
   }
 ];

@@ -1,17 +1,17 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import Fideua from '../assets/fideua-setas.jpg';
+import HeroImage from '../assets/hero-salmorejo.jpg';
 
 const Hero: React.FC = () => {
   return (
     <section id="inicio" className="relative min-h-screen overflow-hidden pb-20">
       <img
-        src={Fideua}
+        src={HeroImage}
         className="absolute inset-0 w-full h-full object-cover"
-        alt="Catering SanMor - Alta cocina artesana"
+        alt="Catering SanMor - Gastronomía con alma"
       />
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/30" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-[#fafafa]/25 to-[#fafafa]" />
 
       <div className="relative z-10 flex items-center justify-center min-h-screen text-center text-white px-6">
