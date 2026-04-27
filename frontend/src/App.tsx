@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { UtensilsCrossed, Lock, Trash2, Download, RefreshCw, MessageCircle, CalendarDays, Phone, Mail, Users, Sparkles, ClipboardList } from 'lucide-react';
+import { UtensilsCrossed, Lock, Trash2, Download, RefreshCw, CalendarDays, Phone, Mail, Users, Sparkles, ClipboardList } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
