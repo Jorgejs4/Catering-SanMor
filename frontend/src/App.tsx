@@ -10,6 +10,7 @@ import BudgetCalculator from './components/BudgetCalculator';
 import BookingCalendar from './components/BookingCalendar';
 import FAQ from './components/FAQ';
 import ContactForm from './components/ContactForm';
+import WhatsAppIcon from './assets/whatsapp.png';
 
 interface ContactRecord {
   id: number;
@@ -458,9 +459,9 @@ const App: React.FC = () => {
         href="https://wa.me/34744451377" 
         target="_blank" 
         rel="noopener noreferrer"
-        className={`fixed right-5 bg-[#25D366] text-white p-5 rounded-full shadow-2xl transition-all duration-300 z-[150] flex items-center justify-center hover:scale-110 md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-5 md:bottom-8'}`}
+        className={`fixed right-5 transition-all duration-300 z-[150] flex items-center justify-center hover:scale-110 md:bottom-8 md:right-8 ${isMobileMenuOpen ? 'pointer-events-none opacity-0 translate-y-4 scale-95 md:pointer-events-auto md:opacity-100 md:translate-y-0 md:scale-100' : 'bottom-5 md:bottom-8'}`}
       >
-        <MessageCircle size={32} />
+        <img src={WhatsAppIcon} alt="WhatsApp" className="w-16 h-16 drop-shadow-2xl" />
       </a>
 
       <footer className="bg-gray-900 text-white py-24">

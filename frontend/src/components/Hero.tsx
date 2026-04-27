@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import HeroImage from '../assets/bao-grupo.jpg';
+import HeroImage from '../assets/bao-buns-cenital.jpg';
 
 const Hero: React.FC = () => {
   return (

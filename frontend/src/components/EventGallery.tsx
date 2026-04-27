@@ -2,12 +2,12 @@ import React from "react";
 import { motion } from "framer-motion";
 
 import Secreto from '../assets/secreto-iberico.jpg';
-import Torrija from '../assets/torrija-helado-vistas.jpg';
+import Torrija from '../assets/torrija-helado-primer-plano.jpg';
 import Filo from '../assets/filo-presentacion.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
 import Salmon from '../assets/salmon-verduras.jpg';
 import Fideua from '../assets/fideua-setas.jpg';
-import Ensaladilla from '../assets/cucharitas-ensaladilla.jpg';
+import Ensaladilla from '../assets/ensaladilla-cuchara.jpg';
 import Tostas from '../assets/tostas-ventresca.jpg';
 import Bao from '../assets/bao-vapor.jpg';
 

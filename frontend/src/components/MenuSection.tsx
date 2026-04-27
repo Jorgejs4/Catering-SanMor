@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import MenuModal from './MenuModal';
 
-import Bao from '../assets/bao-buns.jpg';
+import Bao from '../assets/bao-buns-presentacion.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
-import Filo from '../assets/crujientes-filo.jpg';
-import Ensaladilla from '../assets/cucharitas-ensaladilla.jpg';
-import Fideua from '../assets/fideua-setas.jpg';
+import Filo from '../assets/filo-presentacion-evento.jpg';
+import Ensaladilla from '../assets/ensaladilla-cuchara-presentacion.jpg';
+import Fideua from '../assets/fideua-setas-presentacion.jpg';
 import Salmon from '../assets/principal-salmon-lomo.jpg';
 import Secreto from '../assets/secreto-iberico.jpg';
-import Torrija from '../assets/torrija-caramelizada.jpg';
+import Torrija from '../assets/torrija-helado-plano-general.jpg';
 import Tartar from '../assets/tartar-cuchara.jpg';
-import Tostas from '../assets/tostas-ventresca.jpg';
+import Tostas from '../assets/tostas-ventresca-presentacion.jpg';
 
 export interface MenuDish {
   name: string;
