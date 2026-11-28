@@ -2,16 +2,27 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import MenuModal from './MenuModal';
 
-import Bao from '../assets/croquetas.jpg';
+import Bao from '../assets/bao.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
+import CroquetasSimple from '../assets/croquetas.jpg';
 import Filo from '../assets/filo-presentacion-evento.jpg';
-import Ensaladilla from '../assets/ensaladilla-cuchara-presentacion.jpg';
-import Fideua from '../assets/fideua-setas-presentacion.jpg';
+import Ensaladilla from '../assets/ensaladilla.jpg';
 import Salmon from '../assets/principal-salmon-lomo.jpg';
 import Secreto from '../assets/secreto-iberico.jpg';
 import Torrija from '../assets/torrija-helado-plano-general.jpg';
 import Tartar from '../assets/tartar-cuchara.jpg';
 import Tostas from '../assets/tostas-ventresca-presentacion.jpg';
+import Salmorejo from '../assets/salmorejo-atun.jpg';
+import EntranteFrio from '../assets/entrante-frio-2026-04-24-16.43.06.jpg';
+import HojaldreSalmon from '../assets/hojaldre-salmon.jpg';
+import PopsSalmon from '../assets/pops_salmon.jpg';
+import Merluza from '../assets/merluza.jpg';
+import Pescado from '../assets/pescado-detalle-2026-04-24-16.41.59.jpg';
+import Iberico from '../assets/iberico-plancha.jpg';
+import SecretoPatatas from '../assets/secreto-patatas.jpg';
+import ArrozNegro from '../assets/arroz_negro.jpg';
+import PostreVariante from '../assets/postre-variante-2026-04-24-16.44.50.jpg';
+import EventoSocial from '../assets/evento-social-2026-04-24-16.44.47-1.jpg';
 
 export interface MenuDish {
   name: string;
@@ -19,127 +30,167 @@ export interface MenuDish {
   img: string;
 }
 
-export interface MenuCategory {
+export interface MenuSectionGroup {
   title: string;
-  subtitle: string;
-  img: string;
-  desc: string;
+  note?: string;
   dishes: MenuDish[];
 }
 
+export interface MenuCategory {
+  title: string;
+  subtitle: string;
+  priceLabel: string;
+  img: string;
+  desc: string;
+  sections: MenuSectionGroup[];
+}
+
+const entrantesBase16: MenuDish[] = [
+  { name: 'Petit Choux de Paté', desc: 'Aperitivo frío', img: CroquetasSimple },
+  { name: 'Montadito de Pera', desc: 'Aperitivo frío', img: Tostas },
+  { name: 'Palomitas de Salmón', desc: 'Aperitivo caliente', img: PopsSalmon },
+  { name: 'Empanadilla de pera, nueces y gorgonzola', desc: 'Aperitivo caliente', img: Filo },
+  { name: 'Cono de mousse de salmón', desc: 'Aperitivo frío', img: HojaldreSalmon },
+  { name: 'Salmorejo de naranja con bacalao (vasito)', desc: 'Entrante frío', img: Salmorejo },
+  { name: 'Escalivada en panecito', desc: 'Aperitivo frío', img: Tostas },
+  { name: 'Croqueta de gamba', desc: 'Aperitivo caliente', img: Croquetas },
+  { name: 'Pan bao de carrillada', desc: 'Aperitivo caliente', img: Bao },
+  { name: 'Mini hamburguesa de picaña, queso de cabra y cebolla caramelizada', desc: 'Aperitivo caliente', img: Iberico },
+  { name: 'Mini arepa reina pepiada', desc: 'Aperitivo frío', img: Bao },
+  { name: 'Pollo cajún (bocado)', desc: 'Aperitivo caliente', img: Iberico },
+  { name: 'Tartar de salmón ahumado y aguacate (cuchara)', desc: 'Aperitivo frío', img: Tartar },
+  { name: 'Gazpacho de cereza (chupito)', desc: 'Entrante frío', img: EntranteFrio },
+  { name: 'Ensaladilla de gamba', desc: 'Aperitivo frío', img: Ensaladilla },
+  { name: 'Empanadilla de bacalao, cebolla y pasas', desc: 'Aperitivo caliente', img: Filo },
+];
+
+const entrantesExtra18: MenuDish[] = [
+  { name: 'Pastela de pollo (porción)', desc: 'Entrante caliente', img: Filo },
+  { name: 'Croquetas de puchero', desc: 'Aperitivo caliente', img: Croquetas },
+];
+
+const entrantes18: MenuDish[] = [...entrantesBase16, ...entrantesExtra18];
+
+const principales: MenuDish[] = [
+  { name: 'Bacalao con beurre blanc', desc: 'Principal', img: Pescado },
+  { name: 'Merluza con beurre blanc', desc: 'Principal', img: Merluza },
+  { name: 'Rodaballo con chips de manzana, hojaldre y cebolla caramelizada', desc: 'Principal', img: Salmon },
+  { name: 'Carrillada con parmentier trufado', desc: 'Principal', img: SecretoPatatas },
+  { name: 'Secreto ibérico a baja temperatura', desc: 'Principal', img: Secreto },
+];
+
+const postresOpcion1: MenuDish[] = [
+  { name: 'Torrija de brioche con helado', desc: 'Postre', img: Torrija },
+  { name: 'Tiramisú romano', desc: 'Postre', img: PostreVariante },
+];
+
+const postresOpcion2y3: MenuDish[] = [
+  { name: 'Torrija de brioche con helado', desc: 'Postre', img: Torrija },
+  { name: 'Tiramisú romano', desc: 'Postre', img: PostreVariante },
+  { name: 'Piononos (2 uds)', desc: 'Postre', img: PostreVariante },
+  { name: 'Tarta de galletas moderna', desc: 'Postre', img: PostreVariante },
+];
+
+const sorbete: MenuDish = {
+  name: 'Sorbete de limón (intermedio)',
+  desc: 'Intermedio',
+  img: EntranteFrio,
+};
+
+const standsOpcion3: MenuDish[] = [
+  { name: 'Paella mixta (stand, ración)', desc: 'Arroz / stand', img: ArrozNegro },
+  { name: 'Arroz negro (stand, ración)', desc: 'Arroz / stand', img: ArrozNegro },
+  { name: 'Paella de verduras (stand, ración)', desc: 'Arroz / stand', img: ArrozNegro },
+  { name: 'Stand de quesos (ración 70 g)', desc: 'Stand', img: EventoSocial },
+];
+
 const menus: MenuCategory[] = [
   {
-    title: "Gourmet Tradicional",
-    subtitle: "Sabor de siempre",
+    title: 'Opción 1',
+    subtitle: 'Menú de boda',
+    priceLabel: '100 €',
     img: Secreto,
-    desc: "Una selección que rinde homenaje a la cocina tradicional con materias primas de primera calidad.",
-    dishes: [
+    desc: 'Boda 100 € · 10 entrantes a elegir entre 16. Incluye sorbete, postre a elegir y principal (pescado o carne). Precio fijo con IVA.',
+    sections: [
       {
-        name: "Croquetas Gourmet de Jamón Ibérico",
-        desc: "Crujientes por fuera y extremadamente cremosas por dentro, elaboradas con leche de caserío.",
-        img: Croquetas
+        title: 'Entrantes a elegir',
+        note: '10 entrantes a elegir entre 16',
+        dishes: entrantesBase16,
       },
       {
-        name: "Cucharitas de Ensaladilla Rusa SanMor",
-        desc: "Nuestra versión clásica con ventresca de atún y un toque secreto de la casa.",
-        img: Ensaladilla
+        title: 'Intermedio',
+        dishes: [sorbete],
       },
       {
-        name: "Secreto Ibérico a la Plancha",
-        desc: "Corte selecto de cerdo ibérico cocinado a la perfección, servido con guarnición de temporada.",
-        img: Secreto
+        title: 'Principal a elegir (pescado o carne)',
+        dishes: principales,
       },
       {
-        name: "Torrija Caramelizada con Helado",
-        desc: "Pan de brioche empapado en leche infusionada, caramelizado al momento con helado artesano.",
-        img: Torrija
-      }
-    ]
+        title: 'Postre a elegir por el invitado',
+        dishes: postresOpcion1,
+      },
+    ],
   },
   {
-    title: "Fusión Contemporánea",
-    subtitle: "Vanguardia y sorpresa",
-    img: Bao,
-    desc: "Propuesta moderna que combina técnicas internacionales con el mejor producto local.",
-    dishes: [
+    title: 'Opción 2',
+    subtitle: 'Menú de boda',
+    priceLabel: '120 €',
+    img: Merluza,
+    desc: 'Boda 120 € · 12 entrantes a elegir entre 18. Incluye sorbete, postre a elegir y principal (pescado o carne). Precio fijo con IVA.',
+    sections: [
       {
-        name: "Bao Buns de Carne al Vapor",
-        desc: "Panecillos asiáticos ultra esponjosos rellenos de carne melosa y vegetales frescos.",
-        img: Bao
+        title: 'Entrantes a elegir',
+        note: '12 entrantes a elegir entre 18',
+        dishes: entrantes18,
       },
       {
-        name: "Crujientes de Pasta Filo",
-        desc: "Saquitos crujientes rellenos de una combinación equilibrada de sabores dulces y salados.",
-        img: Filo
+        title: 'Intermedio',
+        dishes: [sorbete],
       },
       {
-        name: "Fideuá de Setas Silvestres",
-        desc: "Fideo fino tostado con un intenso fondo de setas de temporada y alioli de ajo negro.",
-        img: Fideua
+        title: 'Principal a elegir (pescado o carne)',
+        dishes: principales,
       },
       {
-        name: "Torrija Caramelizada con Helado",
-        desc: "El broche de oro perfecto: nuestra famosa torrija artesana.",
-        img: Torrija
-      }
-    ]
+        title: 'Postre a elegir por el invitado',
+        dishes: postresOpcion2y3,
+      },
+    ],
   },
   {
-    title: "Delicias del Mar",
-    subtitle: "Frescura marina",
-    img: Salmon,
-    desc: "Un recorrido por los mejores sabores del mar con presentaciones elegantes y limpias.",
-    dishes: [
+    title: 'Opción 3',
+    subtitle: 'Menú de boda',
+    priceLabel: '135 €',
+    img: ArrozNegro,
+    desc: 'Boda 135 € · 12 entrantes a elegir entre 18, más stand de paella y arroces y stand de quesos. Incluye sorbete, postre a elegir y principal (pescado o carne). Precio fijo con IVA.',
+    sections: [
       {
-        name: "Tartar de Atún en Cuchara",
-        desc: "Atún rojo de primera calidad marinado con cítricos y soja sobre base crujiente.",
-        img: Tartar
+        title: 'Entrantes a elegir',
+        note: '12 entrantes a elegir entre 18',
+        dishes: entrantes18,
       },
       {
-        name: "Tosta de Ventresca Selecta",
-        desc: "Finas lascas de ventresca sobre pan de cristal y base de tomate natural.",
-        img: Tostas
+        title: 'Intermedio',
+        dishes: [sorbete],
       },
       {
-        name: "Lomo de Salmón con Verduras Glaseadas",
-        desc: "Salmón fresco en su punto exacto sobre cama de verduras de la huerta glaseadas.",
-        img: Salmon
+        title: 'Principal a elegir (pescado o carne)',
+        dishes: principales,
       },
       {
-        name: "Torrija Caramelizada con Helado",
-        desc: "Contraste dulce para finalizar una experiencia gastronómica equilibrada.",
-        img: Torrija
-      }
-    ]
+        title: 'Postre a elegir por el invitado',
+        dishes: postresOpcion2y3,
+      },
+      {
+        title: 'Stand de paella y arroces',
+        dishes: standsOpcion3.slice(0, 3),
+      },
+      {
+        title: 'Stand de quesos',
+        dishes: [standsOpcion3[3]],
+      },
+    ],
   },
-  {
-    title: "Cóctel Signature",
-    subtitle: "Bocados de autor",
-    img: Croquetas,
-    desc: "Formatos pequeños diseñados para eventos dinámicos donde el sabor es el protagonista.",
-    dishes: [
-      {
-        name: "Surtido de Entrantes SanMor",
-        desc: "Selección de nuestras mejores piezas: croquetas, crujientes y cucharitas.",
-        img: Croquetas
-      },
-      {
-        name: "Mini Bao de Autor",
-        desc: "Versión reducida de nuestro bao estrella, perfecto para comer en un bocado.",
-        img: Bao
-      },
-      {
-        name: "Degustación de Fideuá",
-        desc: "Pequeñas raciones individuales de nuestra fideuá de setas estrella.",
-        img: Fideua
-      },
-      {
-        name: "Petit Fours de Torrija",
-        desc: "Bocaditos dulces de torrija caramelizada para el final del evento.",
-        img: Torrija
-      }
-    ]
-  }
 ];
 
 const MenuSection: React.FC = () => {
@@ -148,27 +199,27 @@ const MenuSection: React.FC = () => {
   return (
     <section id="menu" className="py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-bold serif text-primary mb-4">Nuestros Menús</h2>
+          <h2 className="text-5xl font-bold serif text-primary mb-4">Menús de Boda</h2>
           <div className="w-24 h-1.5 bg-accent mx-auto rounded-full mb-6" />
           <p className="text-gray-400 max-w-xl mx-auto mb-8">
-            Diseñamos propuestas a medida que combinan tradición y vanguardia en cada bocado.
+            Tres opciones con precio cerrado e IVA incluido. El cliente elige entrantes, principal y postre según cada menú.
           </p>
           <button
             onClick={() => setSelectedMenu(menus[0])}
             className="bg-primary text-white px-10 py-4 rounded-2xl font-bold hover:scale-105 transition-transform shadow-xl shadow-primary/20"
           >
-            Ver Carta Signature
+            Ver Opción 1 · 100 €
           </button>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {menus.map((menu, i) => (
             <motion.div
               key={menu.title}
@@ -184,7 +235,10 @@ const MenuSection: React.FC = () => {
                   alt={menu.title}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+                <span className="absolute bottom-4 left-4 rounded-xl bg-white/95 px-4 py-2 text-lg font-black serif text-primary shadow-lg">
+                  {menu.priceLabel}
+                </span>
               </div>
 
               <div className="p-8">
@@ -214,7 +268,7 @@ const MenuSection: React.FC = () => {
         menu={selectedMenu}
       />
     </section>
-  )
-}
+  );
+};
 
 export default MenuSection;

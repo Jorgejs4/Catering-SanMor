@@ -7,7 +7,7 @@ import Filo from '../assets/filo-presentacion.jpg';
 import Croquetas from '../assets/croquetas-gourmet.jpg';
 import Salmon from '../assets/salmon-verduras.jpg';
 import Fideua from '../assets/fideua-setas.jpg';
-import Ensaladilla from '../assets/ensaladilla-cuchara.jpg';
+import Ensaladilla from '../assets/ensaladilla.jpg';
 import Tostas from '../assets/tostas-ventresca.jpg';
 import Bao from '../assets/tartar.jpg';
 

@@ -7,7 +7,7 @@ const BudgetCalculator: React.FC = () => {
   const [type, setType] = useState<"boda" | "empresa" | "cocktail" | "privado">("boda");
 
   const prices = {
-    boda: 85,
+    boda: 100,
     empresa: 55,
     cocktail: 45,
     privado: 65
