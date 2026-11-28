@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import Fideua from '../assets/fideua-setas.jpg';
-import Salmon from '../assets/salmon-verduras.jpg';
-import Tostas from '../assets/tostas-ventresca.jpg';
+import Fideua from '../assets/menu/fideua.jpg';
+import Salmon from '../assets/menu/salmon-verduras.jpg';
+import Tostas from '../assets/menu/escalivada.jpg';
 
 const images = [
   Fideua,

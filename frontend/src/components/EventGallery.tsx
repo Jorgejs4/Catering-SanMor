@@ -1,26 +1,32 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import Secreto from '../assets/secreto-iberico.jpg';
-import Torrija from '../assets/torrija-helado-primer-plano.jpg';
-import Filo from '../assets/filo-presentacion.jpg';
-import Croquetas from '../assets/croquetas-gourmet.jpg';
-import Salmon from '../assets/salmon-verduras.jpg';
-import Fideua from '../assets/fideua-setas.jpg';
-import Ensaladilla from '../assets/ensaladilla.jpg';
-import Tostas from '../assets/tostas-ventresca.jpg';
-import Bao from '../assets/tartar.jpg';
+import BaoCarrillada from '../assets/menu/bao-carrillada.jpg';
+import Torrija from '../assets/menu/torrija.jpg';
+import ConoMousse from '../assets/menu/cono-mousse-salmon.jpg';
+import Croquetas from '../assets/menu/croquetas.jpg';
+import SalmonVerduras from '../assets/menu/salmon-verduras.jpg';
+import Fideua from '../assets/menu/fideua.jpg';
+import Ensaladilla from '../assets/menu/ensaladilla.jpg';
+import Escalivada from '../assets/menu/escalivada.jpg';
+import TartarCuchara from '../assets/menu/tartar-cuchara.jpg';
+import ArrozNegro from '../assets/menu/arroz-negro.jpg';
+import Merluza from '../assets/menu/merluza.jpg';
+import PetitChoux from '../assets/menu/petit-choux.jpg';
 
 const images = [
-  Fideua,
-  Salmon,
-  Tostas,
-  Bao,
-  Secreto,
-  Torrija,
-  Ensaladilla,
-  Croquetas,
-  Filo
+  { src: BaoCarrillada, alt: 'Bao de carrillada SanMor' },
+  { src: Torrija, alt: 'Torrija de brioche con helado' },
+  { src: ConoMousse, alt: 'Conos de mousse de salmón' },
+  { src: Croquetas, alt: 'Croquetas gourmet' },
+  { src: SalmonVerduras, alt: 'Salmón con verduras' },
+  { src: Fideua, alt: 'Fideuá de setas' },
+  { src: Ensaladilla, alt: 'Ensaladilla de gamba' },
+  { src: Escalivada, alt: 'Escalivada en panecito' },
+  { src: TartarCuchara, alt: 'Tartar en cuchara' },
+  { src: ArrozNegro, alt: 'Arroz negro' },
+  { src: Merluza, alt: 'Merluza' },
+  { src: PetitChoux, alt: 'Petit choux de paté' },
 ];
 
 const EventGallery: React.FC = () => {
@@ -41,7 +47,7 @@ const EventGallery: React.FC = () => {
         <div className="gallery-grid">
           {images.map((img, i) => (
             <motion.div
-              key={i}
+              key={img.alt}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -49,8 +55,8 @@ const EventGallery: React.FC = () => {
               className="gallery-item"
             >
               <img
-                src={img}
-                alt={`Evento catering SanMor ${i + 1}`}
+                src={img.src}
+                alt={img.alt}
                 className="gallery-img"
               />
               <div className="gallery-hover-overlay">
